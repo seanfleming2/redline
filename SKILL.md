@@ -1,6 +1,6 @@
 ---
 name: redline
-description: De-AI your designs. Redline (mark up) a design, site or page, score how much it reads as default AI output, and suggest concrete changes, including rewritten copy. For AI products it also reviews the experience against the AI Design Field Guide (designers from Figma, Anthropic, OpenAI, Midjourney). Use when the user says "redline", "de-AI this design / site", "does this look AI-generated / vibe-coded / generic / templated", "score my site", or shares a screenshot, Figma frame, prototype, live URL, landing page, portfolio, deck, PRD, spec or system prompt and asks for a review, critique, audit or feedback on how it looks or works. Also use when someone is designing a chatbot, copilot, agent, assistant, memory, personalisation or generative feature and wants a design sanity check, even if they don't say "audit".
+description: De-AI your designs. Redline (mark up) a design, site or page, score how much it reads as default AI output, and suggest concrete changes, including rewritten copy. For AI products it also reviews the experience against the AI Design Field Guide (designers from Figma, Anthropic, OpenAI, Midjourney). Use when the user says "redline", "de-AI this design / site", "does this look AI-generated / vibe-coded / generic / templated", "score my site", or shares a screenshot, Figma file or link (Design, Make, Sites or Slides), prototype, live URL, landing page, portfolio, deck (PowerPoint, Google Slides, Keynote, Canva, Figma Slides or a PDF export), PRD, spec or system prompt and asks for a review, critique, audit or feedback on how it looks or works. Also use when someone is designing a chatbot, copilot, agent, assistant, memory, personalisation or generative feature and wants a design sanity check, even if they don't say "audit".
 ---
 
 # Redline
@@ -9,9 +9,11 @@ Mark up a design so it stops reading as default AI output, and, if it's an AI pr
 
 The output always starts with an **AI-look score** (0–100, higher means more default). If the design doesn't read as AI-default and isn't an AI product, the job is done: say so briefly and stop. Don't manufacture findings to fill a report.
 
-Three references, read when the steps below say so:
+Five references, read when the steps below say so:
 - `references/visual-tells.md`: visual signs of the default AI look (adapted from Signs of AI Design).
 - `references/copy-tells.md`: copy signs inside designs (adapted from redraft and Wikipedia's Signs of AI writing).
+- `references/deck-tells.md`: signs of the default AI look in slide decks, plus presentation gaps.
+- `references/figma-files.md`: routing Figma inputs, getting at the file, and using its styles and components as evidence.
 - `references/field-guide.md`: AI experience principles (paraphrased from the AI Design Field Guide).
 
 ## Step 1: Work out what you've been given
@@ -20,14 +22,21 @@ Identify the input type, because it decides what you can honestly assess:
 
 | Input | AI-look scan | Experience review (AI products only) |
 |---|---|---|
-| Screenshot / Figma frame | Full for what's on screen | Partial: layout, affordances, discoverability, visible feedback UI |
+| Screenshot / exported frame | Full for what's on screen | Partial: layout, affordances, discoverability, visible feedback UI |
 | Several screens / flow / prototype | Full | Good: onboarding, trust-building, error and edge states |
+| Figma file or link (via a connector) | Full for the frames you view, plus file-level evidence of what was chosen | As for screens or a prototype |
 | Live URL | Full if you can render it; otherwise source only (below) | Good if you can use it; note anything behind sign-in |
 | HTML/CSS source, no rendering | Copy, type, colour, layout structure and code-level tells; not spacing rhythm, imagery or motion | As for a live URL, minus interaction |
+| Rendered deck (PowerPoint, Google Slides, Keynote, Canva, Figma Slides, PDF export) | Full: structure, layout, theme, imagery, copy, presentation gaps | Only if it presents an AI product: review the experience it describes, as for a spec |
+| Deck as text only (an outline, extracted text, no slide images) | Copy, titles, structure and slide count; not layout, colour or imagery | As above |
 | PRD / spec / brief | Product copy only (a greeting, button labels), no score unless there's enough copy to judge | Strong: model design, scaffolding, value, scope, evals |
 | System prompt / agent config | Assistant-reply copy patterns only | Strong: behaviour, honesty, sycophancy, memory, tools |
 
 If you can render a URL, capture screenshots at real viewport sizes (about 1440×900 desktop and 390-wide mobile, full page). A very tall window inflates 100vh sections, and a too-narrow desktop window gets cropped instead of reflowed; don't report those artefacts as layout bugs. If you can't render, say the visual review is source-only.
+
+For anything from Figma, read `references/figma-files.md` first: it routes Make, Sites, Slides and FigJam to the right input type, and explains how to get frame images and file structure, with or without a connector.
+
+For a deck, look at every slide as an image as well as reading its text. Export it to PDF or slide images: PowerPoint and Keynote export to PDF; Google Slides downloads as PDF, or a Slides connector can return slide thumbnails; a .pptx in a shell can go through LibreOffice headless to PDF, then to images. Read the text layer too, for exact copy and speaker notes. Note the master and theme, and whether it's the organisation's own template. If you can only read the text, say the visual review is text-only. For a long deck (over about 40 slides), review every slide's title and text but view a sample of slides from each section, and say which ones you viewed.
 
 Let entry animations finish before you judge a screen: wait a few seconds after load, scroll slowly, and recheck anything blank or half-drawn (or view the page with reduced motion on). A blank hero or a half-revealed heading in a screenshot is usually a capture artefact. If content really does stay hidden for more than about a second after load, report the delay itself as a build gap.
 
@@ -37,11 +46,11 @@ Then answer two questions in two or three lines each:
 
 If the input is ambiguous (you can't tell what it is or which part to review), ask one short question. Otherwise state your assumption and proceed.
 
-"De-AI this" on a document (PRD, spec, brief) means the design it describes, not its prose.
+"De-AI this" on a document (PRD, spec, brief) means the design it describes, not its prose. A deck is different: its slides are the design, so review the deck itself, and the product it describes too if that is an AI product.
 
 ## Step 2: AI-look scan and score
 
-Read `references/visual-tells.md` and `references/copy-tells.md`. Their rules of interpretation matter more than their lists:
+Read `references/visual-tells.md` and `references/copy-tells.md`, plus `references/deck-tells.md` for a deck and `references/figma-files.md` for a Figma file. Their rules of interpretation matter more than their lists:
 1. **Clusters, not single signs.** One rounded card or one "not X, Y" line means nothing.
 2. **Judge missing decisions, not style.** The problem is never "this uses Inter"; it's "nothing here looks chosen". A pattern counts as deliberate only if you can point to the reason in the design itself: a concept the site states, a system the pattern visibly belongs to (an accent colour lifted from the product's packaging, a grid that echoes the print edition), a brand asset, or content that really is a sequence. "It fits the general vibe" isn't a reason; score it.
 
@@ -60,9 +69,10 @@ List each distinct sign you found that looks unchosen, with its reliability rati
 
 - Count each sign once, however many times it repeats (repetition is what makes a copy pattern count at all).
 - Score parts, not summaries. Entries like "the full hero formula" or "the template page order" describe several signs together; if you've scored their parts, don't add the summary on top.
-- Score copy signs from `copy-tells.md` (its ratings win over the short copy list in `visual-tells.md`).
+- Score copy signs from `copy-tells.md` (its ratings win over the short copy list in `visual-tells.md`), and deck signs from `deck-tells.md` (it includes section F of `visual-tells.md`; don't score those twice).
 - Don't count signs that are clearly deliberate; mention them under What's working instead.
-- Don't count honesty problems (invented user counts, logos or testimonials, fabricated data, placeholders, leftover generator credits) or accessibility and build gaps. They aren't about sameness, and they're reported as findings regardless of the score: honesty problems are always High.
+- Figma file structure (styles, variables, components, auto layout) doesn't score on its own. Use it as evidence for whether a visible pattern was chosen.
+- Don't count honesty problems (invented user counts, logos or testimonials, fabricated data, placeholders, leftover generator credits) or accessibility, build, handoff and presentation gaps. They aren't about sameness, and they're reported as findings regardless of the score: honesty problems are always High.
 - Cap at 100, but show the raw total too ("100/100, raw 142") so heavy pages stay comparable. Show the tally in the report so the score can be checked.
 
 | Score | Band | What to do |
@@ -102,13 +112,13 @@ Where the guide's contributors disagree (chat as a strong default versus chat as
 # Redline: [name]
 
 **AI-look score: [n]/100 · Deliberate.** [Add "(borderline: [sign] decided it)" at 18–19.] No action needed.
-**What I reviewed:** [input and scope; source-only or rendered]
+**What I reviewed:** [input and scope; source-only, text-only or rendered; for a deck, the slide count and which slides you viewed]
 
 [One or two sentences on why it reads as chosen, citing the specific decisions.]
 
 [Optional: up to three small defaults worth a look, one line each, labelled optional.]
 
-[If you found build or accessibility gaps, add "**Not scored:**" and one line per gap with the fix.]
+[If you found build, accessibility, handoff or presentation gaps, add "**Gaps (not scored):**" and one line per gap with the fix.]
 ```
 
 ### Light report (not an AI product, score 20–39, no honesty problems)
@@ -117,14 +127,14 @@ Where the guide's contributors disagree (chat as a strong default versus chat as
 # Redline: [name]
 
 **AI-look score: [n]/100 · A few defaults.** [Add "(borderline: [sign] decided it)" at 20–21 or 38–39.] Optional tidy-ups only.
-**What I reviewed:** [input and scope; rendered or source-only]
+**What I reviewed:** [input and scope; rendered, source-only or text-only; for a deck, the slide count and which slides you viewed]
 **Short answer:** [one or two sentences]
 
 ## Optional tidy-ups
 [One bullet per sign, highest-scoring first: what it is, where, and the change. Copy bullets quote the line and give the rewrite.]
 
-## Build and accessibility gaps
-[Only if you found any. Not scored. One bullet per gap: what happens, where, and the fix. An accessibility gap that blocks the core task means this isn't a light report: use the full report.]
+## Gaps (not scored)
+[Only if you found any build, accessibility, handoff or presentation gaps. One bullet per gap: what happens, where, and the fix. An accessibility gap that blocks the core task means this isn't a light report: use the full report.]
 
 ## Score tally
 [as in the full report]
@@ -141,7 +151,7 @@ Add Judgement calls or Not assessed only if there's something the reader needs t
 # Redline: [name]
 
 **AI-look score: [n]/100 · [band]** [add "(raw [total])" if capped; add "(borderline: [sign] decided it)" within 2 points of a band edge]
-**What I reviewed:** [input type and scope, rendered or source-only, plus assumptions]
+**What I reviewed:** [input type and scope, rendered, source-only or text-only, plus assumptions; for a deck, the slide count and which slides you viewed]
 **What it is:** [what it does, for whom, its job; for AI products, what the AI is responsible for]
 **Short answer:** [Answer the user's direct question in one or two sentences, or give the overall verdict.]
 
@@ -151,13 +161,13 @@ Add Judgement calls or Not assessed only if there's something the reader needs t
 ## Experience findings
 [AI products, embedded AI moments, and honesty problems. Omit the section if there are none.]
 ### [Short title] · [High / Medium / Low]
-- **What's happening:** [specific observation, pointing at the screen, section or line]
+- **What's happening:** [specific observation, pointing at the screen, section, slide number or line]
 - **Why it matters:** [the user consequence]
 - **Change:** [concrete, buildable suggestion]
 - **Basis:** [theme + contributor, e.g. "Trust and truth: Zweig, Choi"]
 
 ## AI-look findings
-[Score 40+: same format, heading "### [title] · [severity] · reliability: [strong / moderate / weak]", grouping co-occurring signs into one finding. Score under 40: a short bulleted list of optional tidy-ups instead. Copy findings quote the original and give the rewrite. Accessibility and build gaps found while scanning go here too.]
+[Score 40+: same format, heading "### [title] · [severity] · reliability: [strong / moderate / weak]", grouping co-occurring signs into one finding. Score under 40: a short bulleted list of optional tidy-ups instead. Copy findings quote the original and give the rewrite. Build, accessibility, handoff and presentation gaps found while scanning go here too.]
 
 ## Score tally
 | Sign | Reliability | Points |
@@ -178,8 +188,8 @@ Add Judgement calls or Not assessed only if there's something the reader needs t
 ### Severity
 Severity is about consequences for users and the business. Sameness is the score's job, so a default-looking cluster with no functional cost is Low however strong its reliability.
 - **High:** breaks trust, misleads users, risks safety, privacy or legal exposure (health, children's or recorded data, consent, payments), blocks the core value, or creates a failure the user can't recover from. Examples: irreversible agent actions with no confirmation, fabricated trust content, users can't discover what the product does.
-- **Medium:** meaningful friction; a missed opportunity tied to the core value; scaffolding likely to block next-generation models; accessibility gaps (High if they block the core task).
-- **Low:** polish, default-look clusters with no functional cost, copy refinements.
+- **Medium:** meaningful friction; a missed opportunity tied to the core value; scaffolding likely to block next-generation models; accessibility and presentation gaps (High if they block the core task, such as slides the room can't read).
+- **Low:** polish, default-look clusters with no functional cost, copy refinements, handoff gaps that only slow down the build.
 
 ### Writing the suggestions
 - Make every change concrete enough to act on: name the element, what to change it to, and why. "Show a 'Memory updated' chip with a hover preview and an undo link" beats "add feedback for memory".
@@ -191,4 +201,5 @@ Severity is about consequences for users and the business. Sameness is the score
 
 - AI Design Field Guide, interviews by Ryan Mather, Robin Chen and Federico Villa: https://www.aidesignfieldguide.com/ (six articles to November 2026; per-article links in `references/field-guide.md`). Principles are paraphrased; read the originals for full context.
 - Signs of AI Design by Febian, CC BY-SA 4.0: https://github.com/febbhav/signs-of-ai-design. `references/visual-tells.md` is an adaptation under the same licence.
+- `references/deck-tells.md` includes section F of that adaptation; its other entries and ratings are redline's own.
 - `references/copy-tells.md` adapts the redraft skill's catalogue (https://github.com/seanfleming2/redraft), itself adapted from Wikipedia's Signs of AI writing, CC BY-SA 4.0.

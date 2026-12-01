@@ -129,6 +129,8 @@ Use when the design includes generated imagery. Human accuracy at spotting AI im
 
 ## F. Slides and documents
 
+For decks, `deck-tells.md` includes these entries and adds more. Score decks from that file, and use this list for other documents.
+
 - Every slide resolved into three or four equal icon cards · moderate
 - Icon soup: icons matched by keyword, not meaning · strong when visibly mismatched
 - Uniform slide grammar: Title Case "X: Y" titles, three or four same-length bullets each starting with a verb, no slide breaks the grid, no visual arc · moderate
