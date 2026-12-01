@@ -145,3 +145,5 @@ Six fingers on resting hands; garbled *headline* text; grossly asymmetric eyes; 
 ## Why it happens (useful context for recommendations)
 
 Unspecified choices fall back to the statistical median of training data; toolchain defaults get emitted verbatim; image models are tuned towards centred, saturated, symmetric and flattering; and generated output feeds the next round of training. The remedy is specificity: brand-led constraints and at least one deliberate departure from the first instinct. This connects to the Field Guide's point that without steering, output drifts to the mean (Wattenberger).
+
+<!-- end of redline reference: visual-tells -->

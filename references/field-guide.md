@@ -188,3 +188,5 @@ Use these to shape *how* you recommend fixing things, not as defects in the desi
 - Use cheap, quick prototypes before building the full tool (Parrott).
 - Proportions and details that keep feeling right across iterations are worth preserving (Beiser).
 - Consider underused materials, such as embeddings for spectrums and similarity (Wattenberger).
+
+<!-- end of redline reference: field-guide -->

@@ -58,3 +58,5 @@ Don't swap one tic for another: rewrites often introduce new "not X but Y" lines
 ## Writing the replacement
 
 In the finding, quote the original line, name the pattern in a few words and give the rewrite. Keep the author's voice and every real fact; only remove the tell. Rewrites should be specific to this product: if you can't write one without inventing a fact, ask for the fact instead.
+
+<!-- end of redline reference: copy-tells -->

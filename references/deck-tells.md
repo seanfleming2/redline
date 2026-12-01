@@ -58,3 +58,5 @@ Like accessibility and build gaps on a site, these are reported as findings what
 - Text overflowing or cut off by its placeholder, or fonts that change from slide to slide because slides were pasted in from other decks.
 - Missing alt text on images that carry meaning, or a reading order that doesn't match the visual order (matters when the deck is shared as a file).
 - No slide numbers on a deck that will be sent and discussed afterwards.
+
+<!-- end of redline reference: deck-tells -->

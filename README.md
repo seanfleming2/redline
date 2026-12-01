@@ -31,14 +31,32 @@ git clone https://github.com/seanfleming2/redline ~/.claude/skills/redline
 
 Then ask something like "redline this", "score my site" or "does this look vibe-coded?" with your screenshot, link, deck or doc attached.
 
+## Updating
+
+Your copy doesn't update itself. To get the latest version:
+
+- **Claude Code:** `git -C ~/.claude/skills/redline pull`
+- **Claude.ai:** download the new ZIP, delete the old skill, and upload the new one.
+
+Before a review, the skill tries once per conversation to check GitHub for a newer version. If there is one, it uses the latest reference files and tells you an update is out. If it can't reach GitHub (web access is off, or your plan blocks it), it uses its own copy and says nothing, unless that copy is more than 60 days old. Ask "is redline up to date?" to run the check and see what happened. Claude Code may ask your permission for the fetch the first time.
+
+If you change the skill, update `Skill version` near the top of `SKILL.md`: the date, with `.2`, `.3` and so on for another release the same day. The update check and the feedback links both read it. If you fork it, change the GitHub URLs in the "Staying current" section of `SKILL.md` too.
+
+## Feedback
+
+After each review, the skill offers a pre-filled link to an anonymous rating form, and offers it again when you push back on a score or finding. The link carries the skill version, the kind of input, the score band and what went wrong, never your link, file or copy. Responses are used to recalibrate the score and the tells.
+
+If you fork the skill, run `feedback/create_feedback_form.gs` in [Google Apps Script](https://script.google.com) to make your own form. Then replace the form URL and `entry.` IDs in the Feedback section of `SKILL.md`.
+
 ## Structure
 
 ```
-SKILL.md                     workflow, scoring, report format, severity
+SKILL.md                     workflow, scoring, report format, severity, update check, feedback
 references/visual-tells.md   visual signs of the default AI look (CC BY-SA adaptation)
 references/copy-tells.md     copy signs inside designs, from redraft (CC BY-SA)
 references/deck-tells.md     slide-deck signs and presentation gaps
 references/figma-files.md    routing Figma inputs and using the file as evidence
+feedback/create_feedback_form.gs   Apps Script that builds the feedback form and its responses Sheet
 references/field-guide.md    Field Guide principles by theme, with sources
 ```
 
