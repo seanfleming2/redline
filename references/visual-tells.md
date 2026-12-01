@@ -13,7 +13,7 @@ Rules of interpretation (from the original, and the most important part):
 **Reliability:** *strong* (rarely accidental; report even alone), *moderate* (meaningful in combination), *weak* (only matters at high density).
 **Status:** tells decay as models change. Purple gradients are migrating towards cream palettes and italic serifs. Don't cite the outdated tells at the bottom as evidence.
 
-How to report: group co-occurring signs into one finding ("default SaaS template"), give the cluster an overall reliability, and propose a deliberate alternative grounded in the product's brand or purpose. The fix principle throughout is: **make it a decision, not a default.**
+How to use with the score: each distinct unchosen sign in sections B and D–F adds points by its reliability (see SKILL.md). Section A (honesty) and code-level quality gaps are reported but not scored, and copy signs are scored from `copy-tells.md`. In the report, group co-occurring signs into one finding ("default SaaS template"), give the cluster an overall reliability, and propose a deliberate alternative grounded in the product's brand or purpose. The fix principle throughout is: **make it a decision, not a default.**
 
 ## Contents
 - A. Always-report honesty flags
@@ -102,7 +102,7 @@ The common toolchain (Tailwind, shadcn/ui, Lucide, Framer Motion) supplies the d
 
 ## C. Copy inside the design
 
-For a fuller prose check, Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) is the reference.
+A quick list for scanning. For the full set, how to rewrite, and what not to over-correct, use `copy-tells.md`, and score copy signs from there rather than counting them twice.
 - Weightless headline that could describe any product ("Build faster. Ship smarter."); "Transform your X with Y"; strict three-beat lines · weak alone
 - Buzzwords at density: streamline, supercharge, empower, world-class, enterprise-grade, seamless, robust, unlock, unleash, "in today's fast-paced world" · moderate at density
 - Em dashes far above normal rates; "It's not just X. It's Y."; a punchy aphorism closing every section; FAQs that repeat the page · weak per instance, moderate at density

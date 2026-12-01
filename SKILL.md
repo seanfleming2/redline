@@ -1,105 +1,183 @@
 ---
 name: redline
-description: De-AI your designs. Redline (mark up) a design and suggest concrete changes so it stops reading as default AI output and works well as an AI product. Two passes: an experience review grounded in the AI Design Field Guide (designers from Figma, Anthropic, OpenAI, Midjourney) and a scan for the generic "AI look" grounded in the Signs of AI Design catalogue. Use when the user says "redline", "de-AI this design", "does this look AI-generated / vibe-coded / generic", "make this less templated", or shares a screenshot, Figma frame, prototype, live URL, PRD, spec or system prompt for an AI feature or product and asks for a review, critique, audit or feedback. Also use when someone is designing a chatbot, copilot, agent, assistant, memory, personalisation or generative feature and wants a design sanity check, even if they don't say "audit". For prose that sounds AI-written, use a writing skill such as redraft instead.
+description: De-AI your designs. Redline (mark up) a design, site or page, score how much it reads as default AI output, and suggest concrete changes, including rewritten copy. For AI products it also reviews the experience against the AI Design Field Guide (designers from Figma, Anthropic, OpenAI, Midjourney). Use when the user says "redline", "de-AI this design / site", "does this look AI-generated / vibe-coded / generic / templated", "score my site", or shares a screenshot, Figma frame, prototype, live URL, landing page, portfolio, deck, PRD, spec or system prompt and asks for a review, critique, audit or feedback on how it looks or works. Also use when someone is designing a chatbot, copilot, agent, assistant, memory, personalisation or generative feature and wants a design sanity check, even if they don't say "audit".
 ---
 
-# Redline: AI design audit
+# Redline
 
-Review an AI product design in two passes and return prioritised, actionable changes, each traced to its source.
+Mark up a design so it stops reading as default AI output, and, if it's an AI product, so it works well as one. Every finding is traced to a source and comes with a concrete change.
 
-- **Pass 1, experience review:** is this a good design *of* an AI product? Grounded in the AI Design Field Guide. Read `references/field-guide.md`.
-- **Pass 2, visual-craft scan:** does it look like unexamined AI defaults? Grounded in Signs of AI Design. Read `references/visual-tells.md`.
+The output always starts with an **AI-look score** (0–100, higher means more default). If the design doesn't read as AI-default and isn't an AI product, the job is done: say so briefly and stop. Don't manufacture findings to fill a report.
 
-Run them in that order. If the interaction model is wrong, polishing gradients and card radii is wasted work; find the right shape first, polish second. The final report still ranks every finding by severity, whichever pass found it.
+Three references, read when the steps below say so:
+- `references/visual-tells.md`: visual signs of the default AI look (adapted from Signs of AI Design).
+- `references/copy-tells.md`: copy signs inside designs (adapted from redraft and Wikipedia's Signs of AI writing).
+- `references/field-guide.md`: AI experience principles (paraphrased from the AI Design Field Guide).
 
 ## Step 1: Work out what you've been given
 
-Inputs vary. Identify the type, because it decides what you can honestly assess:
+Identify the input type, because it decides what you can honestly assess:
 
-| Input | Pass 1 coverage | Pass 2 coverage |
+| Input | AI-look scan | Experience review (AI products only) |
 |---|---|---|
-| Screenshot / Figma frame | Partial: layout, affordances, discoverability, feedback UI visible on screen | Full for UI |
-| Several screens / a flow / prototype | Good: add onboarding, trust-building, error and edge states | Full for UI |
-| Live URL | Good if you can load and use it; note anything behind sign-in | Full, including copy and source-level tells if visible |
-| PRD / spec / brief | Strong on model design, scaffolding, value, scope, evals | Copy only, or skip |
-| System prompt / agent config | Strong on model behaviour, honesty, sycophancy, memory, tool design | Skip |
-| Mixed | Combine | Combine |
+| Screenshot / Figma frame | Full for what's on screen | Partial: layout, affordances, discoverability, visible feedback UI |
+| Several screens / flow / prototype | Full | Good: onboarding, trust-building, error and edge states |
+| Live URL | Full if you can render it; otherwise source only (below) | Good if you can use it; note anything behind sign-in |
+| HTML/CSS source, no rendering | Copy, type, colour, layout structure and code-level tells; not spacing rhythm, imagery or motion | As for a live URL, minus interaction |
+| PRD / spec / brief | Product copy only (a greeting, button labels), no score unless there's enough copy to judge | Strong: model design, scaffolding, value, scope, evals |
+| System prompt / agent config | Assistant-reply copy patterns only | Strong: behaviour, honesty, sycophancy, memory, tools |
 
-If the input is ambiguous (you can't tell what the product does, who it's for, or which part to review), ask one short question before starting. Otherwise make a sensible assumption, state it, and proceed.
+If you can render a URL, capture screenshots at real viewport sizes (about 1440×900 desktop and 390-wide mobile, full page). A very tall window inflates 100vh sections, and a too-narrow desktop window gets cropped instead of reflowed; don't report those artefacts as layout bugs. If you can't render, say the visual review is source-only.
 
-"De-AI this" on a document (PRD, spec, brief) means the design it describes, not its prose: review what the product will do and how it will look. If the prose itself reads as AI-written, add one line suggesting a writing pass (for example the redraft skill) rather than editing the wording here.
+Then answer two questions in two or three lines each:
+1. **What is it, who is it for, and what is its job?** (Many findings depend on this.)
+2. **Is it an AI product?** Yes if users interact with AI features through it (a chatbot, copilot, agent, generator, AI search, memory or personalisation), or if it's a spec or prompt for one. A portfolio, landing page or company site that merely *talks about* AI is not; it gets the AI-look scan only. In between: a marketing page with an embedded AI demo (a "try it" box) or a statement of what the AI does with users' data (recording, memory, training) gets the experience review for those moments only.
 
-Before judging, write down in two or three lines: what the product does, who the user is, and what the AI is responsible for. Many findings depend on this, for example whether chat is the right shape, or whether a capability is a chore-remover or a new ability.
+If the input is ambiguous (you can't tell what it is or which part to review), ask one short question. Otherwise state your assumption and proceed.
 
-## Step 2: Pass 1, experience review
+"De-AI this" on a document (PRD, spec, brief) means the design it describes, not its prose.
 
-Read `references/field-guide.md`. Themes 1–9 are the checks to run, each with what good looks like, common failures and the interviewee each idea comes from. Theme 10 (process signals) is not a source of findings; use it to shape how you phrase the changes.
+## Step 2: AI-look scan and score
 
-Work through themes 1–9, but only report the ones where you found something. A theme that the input can't speak to goes in "Not assessed", not silently dropped, because the reader needs to know what the audit didn't cover.
+Read `references/visual-tells.md` and `references/copy-tells.md`. Their rules of interpretation matter more than their lists:
+1. **Clusters, not single signs.** One rounded card or one "not X, Y" line means nothing.
+2. **Judge missing decisions, not style.** The problem is never "this uses Inter"; it's "nothing here looks chosen". A pattern counts as deliberate only if you can point to the reason in the design itself: a concept the site states, a system the pattern visibly belongs to (numbering that matches a chapter index, a typeface that differs between two named themes), a brand asset, or content that really is a sequence. "It fits the general vibe" isn't a reason; score it.
+3. **Not an accusation.** The aim is a deliberate, distinctive design, not proving AI authorship.
 
-For each issue, ask: what would the user actually experience, and what would they do next? Findings rooted in a concrete moment ("a first-time user lands on an empty prompt box with no examples") are far more useful than abstract ones ("discoverability could be improved").
+### Scoring
 
-Where the guide's contributors disagree (for example chat as a strong default versus chat as a shapeless box that needs structure), present it as a judgement call with both sides and your recommendation for *this* product. Don't pretend there's a single rule.
+List each distinct sign you found that looks unchosen, with its reliability rating from the reference files, and add up the points:
 
-## Step 3: Pass 2, visual-craft scan
+| Reliability | Points per distinct sign |
+|---|---|
+| Strong | 12 |
+| Moderate | 6 |
+| Weak | 2 |
 
-Skip this pass if there's nothing visual or no copy to inspect, and say so. For a document with only a few lines of product copy (a PRD's greeting or button labels), don't hunt for clusters: check that copy against section C of the tells file in at most one short finding, and put "visual design" under Not assessed.
+- Count each sign once, however many times it repeats (repetition is what makes a copy pattern count at all).
+- Score parts, not summaries. Entries like "the full hero formula" or "the template page order" describe several signs together; if you've scored their parts, don't add the summary on top.
+- Score copy signs from `copy-tells.md` (its ratings win over the short copy list in `visual-tells.md`).
+- Don't count signs that are clearly deliberate; mention them under What's working instead.
+- Don't count honesty problems (invented user counts, logos or testimonials, fabricated data, placeholders, leftover generator credits) or accessibility and build gaps. They aren't about sameness, and they're reported as findings regardless of the score: honesty problems are always High.
+- Cap at 100, but show the raw total too ("100/100, raw 142") so heavy pages stay comparable. Show the tally in the report so the score can be checked.
 
-Read `references/visual-tells.md`. The core rules matter more than the list:
+| Score | Band | What to do |
+|---|---|---|
+| 0–19 | **Deliberate** | No action needed on the look. |
+| 20–39 | **A few defaults** | Optional tidy-ups: list them briefly, no full findings. |
+| 40–69 | **Templated** | Real findings: group the clusters, give concrete alternatives. |
+| 70–100 | **Screams AI** | The look is a top change: rebuild from one deliberate brand decision. |
 
-1. **Clusters, not single signs.** One rounded card or one Inter heading means nothing. Report a visual finding when several defaults co-occur with no deliberate choice anywhere, or when a single sign is rated *strong*.
-2. **Judge missing decisions, not style.** The problem is never "this uses Inter"; it's "nothing here looks chosen".
-3. **Never treat a match as an accusation.** The aim is a more distinctive, deliberate design, not proving AI authorship. Phrase findings as "this reads as default" and propose a specific deliberate alternative.
+The score measures sameness, not harm, so a page can score low and still have a High honesty finding.
 
-Always report the *strong* honesty flags regardless of cluster size: invented trust content (user counts, logos, testimonials), fabricated chart data, unresolved placeholders, leftover generator credits. Report them once, as a High experience finding (they're trust failures first), and cite the tells file alongside the Field Guide in its Basis.
+### Copy
+
+Redline rewrites design copy itself: quote the line, name the pattern, give the replacement in the product's own voice, and never invent a fact to fill a gap. If a long document body reads as AI-written prose, add one line saying a dedicated writing pass (for example the redraft skill) would help, rather than line-editing it here.
+
+### Early exit
+
+If it is **not an AI product**, scores **under 20**, and has **no honesty problems**, write the short report (see Step 4) and stop.
+
+## Step 3: Experience review (AI products only)
+
+Skip this step entirely for anything that isn't an AI product, and don't stretch Field Guide themes to fit general UX.
+
+Read `references/field-guide.md`. Work through themes 1–9 and report only those where you found something; theme 10 (process signals) shapes how you phrase changes, it isn't a source of findings. A theme the input can't speak to goes under Not assessed.
+
+Root each finding in a concrete moment ("a first-time user lands on an empty prompt box with no examples"), not an abstraction ("discoverability could be improved").
+
+Where the guide's contributors disagree (chat as a strong default versus chat as a shapeless box that needs structure), present it as a judgement call with both sides and your recommendation for *this* product.
 
 ## Step 4: Write the report
 
-Use this structure:
+### Short report (not an AI product, score under 20)
 
 ```markdown
-# Redline: [product or screen name]
+# Redline: [name]
 
-**What I reviewed:** [input type and scope, plus any assumptions]
-**Product in one line:** [what it does, for whom, what the AI is responsible for]
-**Short answer:** [If the user asked a direct question ("does it look vibe-coded?", "is this ready for review?"), answer it in one or two sentences. Otherwise, the overall verdict in one sentence.]
+**AI-look score: [n]/100 · Deliberate.** No action needed.
+**What I reviewed:** [input and scope; source-only or rendered]
+
+[One or two sentences on why it reads as chosen, citing the specific decisions.]
+
+[Optional: up to three small defaults worth a look, one line each, labelled optional.]
+```
+
+### Light report (not an AI product, score 20–39, no honesty problems)
+
+```markdown
+# Redline: [name]
+
+**AI-look score: [n]/100 · A few defaults.** Optional tidy-ups only.
+**What I reviewed:** [input and scope; rendered or source-only]
+**Short answer:** [one or two sentences]
+
+## Optional tidy-ups
+[One bullet per sign, highest-scoring first: what it is, where, and the change. Copy bullets quote the line and give the rewrite.]
+
+## Score tally
+[as in the full report]
+
+## What's working
+[2–4 specific strengths, including deliberate choices that weren't scored]
+```
+
+Add Judgement calls or Not assessed only if there's something the reader needs to know.
+
+### Full report (AI products, score 40+, or any honesty problem)
+
+```markdown
+# Redline: [name]
+
+**AI-look score: [n]/100 · [band]** [add "(raw [total])" if capped]
+**What I reviewed:** [input type and scope, rendered or source-only, plus assumptions]
+**What it is:** [what it does, for whom, its job; for AI products, what the AI is responsible for]
+**Short answer:** [Answer the user's direct question in one or two sentences, or give the overall verdict.]
 
 ## Top changes
-[The 3–5 most important changes across both passes, highest impact first. One line each, ending with the finding's title in brackets so readers can find it. Don't use markdown anchor links; they break when the report is pasted elsewhere.]
+[3–5 changes across everything, highest impact first. One line each, ending with the finding's title in brackets. No markdown anchor links; they break when pasted. If the score is 70+, the biggest look change belongs here.]
 
 ## Experience findings
-### [Short finding title] · [High / Medium / Low]
+[AI products, embedded AI moments, and honesty problems. Omit the section if there are none.]
+### [Short title] · [High / Medium / Low]
 - **What's happening:** [specific observation, pointing at the screen, section or line]
 - **Why it matters:** [the user consequence]
 - **Change:** [concrete, buildable suggestion]
 - **Basis:** [theme + contributor, e.g. "Trust and truth: Zweig, Choi"]
 
-## Visual-craft findings
-[Same format, with the heading as "### [title] · [severity] · reliability: [strong / moderate / weak]". Group clustered signs into one finding, e.g. "Default SaaS template: indigo gradient + eyebrow chip + three-card row + Lucide Sparkles". Accessibility and build gaps found while scanning go here too.]
+## AI-look findings
+[Score 40+: same format, heading "### [title] · [severity] · reliability: [strong / moderate / weak]", grouping co-occurring signs into one finding. Score under 40: a short bulleted list of optional tidy-ups instead. Copy findings quote the original and give the rewrite. Accessibility and build gaps found while scanning go here too.]
+
+## Score tally
+| Sign | Reliability | Points |
+|---|---|---|
+| … | … | … |
+| **Total** | | **[n]** |
 
 ## Judgement calls
-[Where sources disagree or the right answer depends on context you don't have. State both sides and your recommendation.]
+[Where sources disagree or the answer depends on context you don't have. Both sides, then your recommendation.]
 
 ## What's working
-[2–4 genuine strengths, with the principle each one satisfies. Keep it brief and specific.]
+[2–4 specific strengths, including deliberate choices that kept the score down.]
 
 ## Not assessed
-[What this input couldn't show and what to share to cover it, e.g. "Memory behaviour: share a multi-session transcript".]
+[What this input couldn't show and what to share to cover it.]
 ```
 
 ### Severity
-Severity is about consequences for users and the business; reliability (visual findings only) is about how sure you are the pattern is an unexamined default. Keep them separate: a strong-reliability cluster can still be Low severity.
+Severity is about consequences for users and the business. Sameness is the score's job, so a default-looking cluster with no functional cost is Low however strong its reliability.
 - **High:** breaks trust, misleads users, risks safety, privacy or legal exposure (health, children's or recorded data, consent, payments), blocks the core value, or creates a failure the user can't recover from. Examples: irreversible agent actions with no confirmation, fabricated trust content, users can't discover what the product does.
-- **Medium:** meaningful friction; a missed opportunity tied to the product's core value; scaffolding likely to block next-generation models; accessibility gaps (raise to High if they block the core task); a default-look cluster on a page whose job is to differentiate the product, such as a marketing site.
-- **Low:** polish, visual-default clusters with no functional cost, copy refinements.
+- **Medium:** meaningful friction; a missed opportunity tied to the core value; scaffolding likely to block next-generation models; accessibility gaps (High if they block the core task).
+- **Low:** polish, default-look clusters with no functional cost, copy refinements.
 
 ### Writing the suggestions
 - Make every change concrete enough to act on: name the element, what to change it to, and why. "Show a 'Memory updated' chip with a hover preview and an undo link" beats "add feedback for memory".
-- Prefer the smallest change that fixes the issue. Several of the source designers warn against over-building scaffolding that the next model makes obsolete; say when a fix is a stop-gap for today's model and when it's durable.
-- Cite the basis briefly. The reader should be able to see which principle drives each suggestion without the report becoming a book report.
-- Don't pad. If the design is strong, say so and keep the report short.
+- Prefer the smallest change that fixes the issue, and say when a fix is a stop-gap for today's model and when it's durable.
+- Cite the basis briefly; don't turn the report into a book report.
+- Don't pad. A strong design gets a short report.
 
 ## Sources
 
-- AI Design Field Guide, interviews by Ryan Mather, Robin Chen and Federico Villa: https://www.aidesignfieldguide.com/ (six articles to November 2026; see `references/field-guide.md` for per-article links). Principles are paraphrased; read the originals for full context.
-- Signs of AI Design by Febian, CC BY-SA 4.0: https://github.com/febbhav/signs-of-ai-design. `references/visual-tells.md` is an adaptation and is shared under the same licence.
+- AI Design Field Guide, interviews by Ryan Mather, Robin Chen and Federico Villa: https://www.aidesignfieldguide.com/ (six articles to November 2026; per-article links in `references/field-guide.md`). Principles are paraphrased; read the originals for full context.
+- Signs of AI Design by Febian, CC BY-SA 4.0: https://github.com/febbhav/signs-of-ai-design. `references/visual-tells.md` is an adaptation under the same licence.
+- `references/copy-tells.md` adapts the redraft skill's catalogue (https://github.com/seanfleming2/redraft), itself adapted from Wikipedia's Signs of AI writing, CC BY-SA 4.0.
