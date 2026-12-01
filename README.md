@@ -40,7 +40,13 @@ Your copy doesn't update itself. To get the latest version:
 
 Before a review, the skill tries once per conversation to check GitHub for a newer version. If there is one, it uses the latest reference files and tells you an update is out. If it can't reach GitHub (web access is off, or your plan blocks it), it uses its own copy and says nothing, unless that copy is more than 60 days old. Ask "is redline up to date?" to run the check and see what happened. Claude Code may ask your permission for the fetch the first time.
 
-If you change the skill, update `Skill version` near the top of `SKILL.md`: the date, with `.2`, `.3` and so on for another release the same day. The update check and the feedback links both read it. If you fork it, change the GitHub URLs in the "Staying current" section of `SKILL.md` too.
+`Skill version` near the top of `SKILL.md` is the date, with `.2`, `.3` and so on for another release the same day. The update check and the feedback links both read it. A pre-commit hook in `.githooks/` bumps it automatically whenever a commit changes `SKILL.md` or `references/`, unless the commit already changes the version. Turn the hook on once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+If you fork the skill, change the GitHub URLs in the "Staying current" section of `SKILL.md` too.
 
 ## Feedback
 
@@ -57,6 +63,7 @@ references/copy-tells.md     copy signs inside designs, from redraft (CC BY-SA)
 references/deck-tells.md     slide-deck signs and presentation gaps
 references/figma-files.md    routing Figma inputs and using the file as evidence
 feedback/create_feedback_form.gs   Apps Script that builds the feedback form and its responses Sheet
+.githooks/pre-commit         bumps Skill version on commits that change the skill
 references/field-guide.md    Field Guide principles by theme, with sources
 ```
 
