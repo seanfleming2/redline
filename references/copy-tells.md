@@ -51,7 +51,7 @@ Ratings for the score: ★ = **strong**; unmarked entries under sentence shapes,
 These are not tells on their own; leave them alone unless they fail the test above:
 - good grammar, a formal register in a formal product, or a single em dash, triad or "however";
 - a mix of casual and formal tone;
-- one well-earned contrast line that corrects a misunderstanding readers really have (for example a freelancer stating they don't take full-time roles).
+- one well-earned contrast line that corrects a misunderstanding readers really have (for example "no credit card needed" on a sign-up form, where people expect to be asked for one).
 
 Don't swap one tic for another: rewrites often introduce new "not X but Y" lines, triads or uniform sentence lengths. Reread your suggested replacements for the same patterns before putting them in the report.
 

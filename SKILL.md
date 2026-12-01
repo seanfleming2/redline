@@ -29,6 +29,8 @@ Identify the input type, because it decides what you can honestly assess:
 
 If you can render a URL, capture screenshots at real viewport sizes (about 1440×900 desktop and 390-wide mobile, full page). A very tall window inflates 100vh sections, and a too-narrow desktop window gets cropped instead of reflowed; don't report those artefacts as layout bugs. If you can't render, say the visual review is source-only.
 
+Let entry animations finish before you judge a screen: wait a few seconds after load, scroll slowly, and recheck anything blank or half-drawn (or view the page with reduced motion on). A blank hero or a half-revealed heading in a screenshot is usually a capture artefact. If content really does stay hidden for more than about a second after load, report the delay itself as a build gap.
+
 Then answer two questions in two or three lines each:
 1. **What is it, who is it for, and what is its job?** (Many findings depend on this.)
 2. **Is it an AI product?** Yes if users interact with AI features through it (a chatbot, copilot, agent, generator, AI search, memory or personalisation), or if it's a spec or prompt for one. A portfolio, landing page or company site that merely *talks about* AI is not; it gets the AI-look scan only. In between: a marketing page with an embedded AI demo (a "try it" box) or a statement of what the AI does with users' data (recording, memory, training) gets the experience review for those moments only.
@@ -41,7 +43,9 @@ If the input is ambiguous (you can't tell what it is or which part to review), a
 
 Read `references/visual-tells.md` and `references/copy-tells.md`. Their rules of interpretation matter more than their lists:
 1. **Clusters, not single signs.** One rounded card or one "not X, Y" line means nothing.
-2. **Judge missing decisions, not style.** The problem is never "this uses Inter"; it's "nothing here looks chosen". A pattern counts as deliberate only if you can point to the reason in the design itself: a concept the site states, a system the pattern visibly belongs to (numbering that matches a chapter index, a typeface that differs between two named themes), a brand asset, or content that really is a sequence. "It fits the general vibe" isn't a reason; score it.
+2. **Judge missing decisions, not style.** The problem is never "this uses Inter"; it's "nothing here looks chosen". A pattern counts as deliberate only if you can point to the reason in the design itself: a concept the site states, a system the pattern visibly belongs to (an accent colour lifted from the product's packaging, a grid that echoes the print edition), a brand asset, or content that really is a sequence. "It fits the general vibe" isn't a reason; score it.
+
+   A system covers the parts that do work in it. If two themes deliberately swap heading typefaces, both typefaces are covered, even one the tells list names. A part the system leaves untouched is judged on its own: a body face shared by both themes and left at the framework default still scores.
 3. **Not an accusation.** The aim is a deliberate, distinctive design, not proving AI authorship.
 
 ### Scoring
@@ -67,6 +71,8 @@ List each distinct sign you found that looks unchosen, with its reliability rati
 | 20–39 | **A few defaults** | Optional tidy-ups: list them briefly, no full findings. |
 | 40–69 | **Templated** | Real findings: group the clusters, give concrete alternatives. |
 | 70–100 | **Screams AI** | The look is a top change: rebuild from one deliberate brand decision. |
+
+**Borderline scores.** A score within 2 points of a band edge (18–21, 38–41, 68–71) can be decided by one weak sign. Use the band the score lands in, but add "(borderline: [sign] decided it)" after the band name, so the reader can see how little separates the two bands.
 
 The score measures sameness, not harm, so a page can score low and still have a High honesty finding.
 
@@ -95,12 +101,14 @@ Where the guide's contributors disagree (chat as a strong default versus chat as
 ```markdown
 # Redline: [name]
 
-**AI-look score: [n]/100 · Deliberate.** No action needed.
+**AI-look score: [n]/100 · Deliberate.** [Add "(borderline: [sign] decided it)" at 18–19.] No action needed.
 **What I reviewed:** [input and scope; source-only or rendered]
 
 [One or two sentences on why it reads as chosen, citing the specific decisions.]
 
 [Optional: up to three small defaults worth a look, one line each, labelled optional.]
+
+[If you found build or accessibility gaps, add "**Not scored:**" and one line per gap with the fix.]
 ```
 
 ### Light report (not an AI product, score 20–39, no honesty problems)
@@ -108,12 +116,15 @@ Where the guide's contributors disagree (chat as a strong default versus chat as
 ```markdown
 # Redline: [name]
 
-**AI-look score: [n]/100 · A few defaults.** Optional tidy-ups only.
+**AI-look score: [n]/100 · A few defaults.** [Add "(borderline: [sign] decided it)" at 20–21 or 38–39.] Optional tidy-ups only.
 **What I reviewed:** [input and scope; rendered or source-only]
 **Short answer:** [one or two sentences]
 
 ## Optional tidy-ups
 [One bullet per sign, highest-scoring first: what it is, where, and the change. Copy bullets quote the line and give the rewrite.]
+
+## Build and accessibility gaps
+[Only if you found any. Not scored. One bullet per gap: what happens, where, and the fix. An accessibility gap that blocks the core task means this isn't a light report: use the full report.]
 
 ## Score tally
 [as in the full report]
@@ -129,7 +140,7 @@ Add Judgement calls or Not assessed only if there's something the reader needs t
 ```markdown
 # Redline: [name]
 
-**AI-look score: [n]/100 · [band]** [add "(raw [total])" if capped]
+**AI-look score: [n]/100 · [band]** [add "(raw [total])" if capped; add "(borderline: [sign] decided it)" within 2 points of a band edge]
 **What I reviewed:** [input type and scope, rendered or source-only, plus assumptions]
 **What it is:** [what it does, for whom, its job; for AI products, what the AI is responsible for]
 **Short answer:** [Answer the user's direct question in one or two sentences, or give the overall verdict.]
