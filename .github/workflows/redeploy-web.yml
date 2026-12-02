@@ -1,0 +1,34 @@
+# Redeploys the redline website (seanfleming2/redline-web on Vercel) whenever the
+# skill itself changes on main, so the site always reviews with the current skill.
+# The site fetches SKILL.md and references/ from this repo while it builds.
+#
+# Setup: create a Deploy Hook in the Vercel project (Settings, Git, Deploy Hooks,
+# branch main) and save its URL in this repo as the Actions secret
+# REDLINE_WEB_DEPLOY_HOOK. Run it by hand from the Actions tab to test.
+name: Redeploy website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "SKILL.md"
+      - "references/**"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Vercel deploy hook
+        env:
+          DEPLOY_HOOK: ${{ secrets.REDLINE_WEB_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::warning::REDLINE_WEB_DEPLOY_HOOK isn't set, so the website wasn't redeployed."
+            exit 0
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK" > /dev/null
+          echo "Redeploy requested. The website will pick up the skill from this commit."
